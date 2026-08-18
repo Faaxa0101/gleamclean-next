@@ -165,14 +165,20 @@ export default function RootLayout({
              Consent defaults MUST run before any Google tag loads. The Ads
              gtag.js is injected dynamically from here because React hoists
              <script async src> tags to the top of <head>, which would start
-             loading gtag.js before the defaults execute. */}
+             loading gtag.js before the defaults execute.
+             The Ads tag runs on its OWN dataLayer (adsDataLayer, via the
+             l= param): GTM (GTM-TJQ9V3S7) replaces window.dataLayer when it
+             initializes, which strands gtag commands sent through the shared
+             layer — verified in browser tests. */}
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted',ads_data_redaction:true,url_passthrough:true,wait_for_update:500});
-gtag('js', new Date());
-gtag('config', 'AW-17723931278');
-(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=AW-17723931278';document.head.appendChild(s);})();`,
+window.adsDataLayer=window.adsDataLayer||[];function gtag_ads(){adsDataLayer.push(arguments);}
+gtag_ads('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted',ads_data_redaction:true,url_passthrough:true,wait_for_update:500});
+gtag_ads('js', new Date());
+gtag_ads('config', 'AW-17723931278');
+(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=AW-17723931278&l=adsDataLayer';document.head.appendChild(s);})();`,
           }}
         />
         {/* Google Tag Manager */}

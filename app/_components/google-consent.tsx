@@ -28,11 +28,18 @@ export default function GoogleConsent() {
   // Using dl.push(["consent","update",{...}]) instead of window.gtag(...)
   // because it works regardless of whether GTM has finished replacing
   // window.gtag. The dataLayer queue replays events when GTM initializes.
+  // The update is pushed to BOTH layers: the shared dataLayer (GTM) and
+  // the dedicated adsDataLayer (direct Google Ads gtag.js).
   const pushConsentUpdate = useCallback(
     (grants: Record<string, string>) => {
       const dl = (window as any).dataLayer;
-      if (!dl || !Array.isArray(dl)) return;
-      dl.push(["consent", "update", grants]);
+      if (dl && Array.isArray(dl)) {
+        dl.push(["consent", "update", grants]);
+      }
+      const adsGtag = (window as any).gtag_ads;
+      if (typeof adsGtag === "function") {
+        adsGtag("consent", "update", grants);
+      }
     },
     []
   );

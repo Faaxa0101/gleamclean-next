@@ -10,9 +10,11 @@ const CALL_CONVERSION_ID = "AW-17723931278/xmDECIXixeIcEI71toNC";
  *
  * Global capture-phase listener instead of per-link onclick attributes:
  * works with server components, raw HTML (blog content) and any future
- * tel: links without touching each one. Conversion is sent via the direct
- * gtag.js instance configured in layout.tsx (AW-17723931278); under Consent
- * Mode v2 Google records it as a modeled conversion when consent is denied.
+ * tel: links without touching each one. Conversion is sent via gtag_ads
+ * (the dedicated adsDataLayer instance configured in layout.tsx) — NOT
+ * window.gtag, because GTM replaces window.gtag/dataLayer when it loads
+ * and swallows commands sent through the shared layer. Under Consent Mode
+ * v2 Google records it as a modeled conversion when consent is denied.
  */
 export default function CallTracking() {
   useEffect(() => {
@@ -22,9 +24,9 @@ export default function CallTracking() {
       const link = target.closest('a[href^="tel:"]');
       if (!link) return;
 
-      const gtag = (window as any).gtag;
-      if (typeof gtag === "function") {
-        gtag("event", "conversion", { send_to: CALL_CONVERSION_ID });
+      const gtagAds = (window as any).gtag_ads;
+      if (typeof gtagAds === "function") {
+        gtagAds("event", "conversion", { send_to: CALL_CONVERSION_ID });
       }
     };
 
