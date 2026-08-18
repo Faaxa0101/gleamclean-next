@@ -110,5 +110,21 @@ export default function GclidStore() {
     }
   }, []);
 
+  // Consent may arrive AFTER mount (user lands from an ad click with gclid
+  // in the URL, banner shows, user accepts). Re-run the capture when
+  // consent is granted mid-session — otherwise that gclid is lost.
+  useEffect(() => {
+    const onConsentChanged = (e: Event) => {
+      const choice = (e as CustomEvent).detail;
+      if (choice !== "accepted") return;
+      if (window.location.search) {
+        captureClickParams();
+      }
+    };
+    window.addEventListener("gleamclean:consent-changed", onConsentChanged);
+    return () =>
+      window.removeEventListener("gleamclean:consent-changed", onConsentChanged);
+  }, []);
+
   return null;
 }

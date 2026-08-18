@@ -70,6 +70,16 @@ export default function GoogleConsent() {
       }
       // If rejected or necessary: consent defaults ('denied') stand.
       // No update needed — GTM already operates in cookieless mode.
+
+      // Notify other components (e.g. GclidStore) that consent changed so
+      // they can act on it — a user accepting consent mid-session must
+      // trigger the same capture logic as one who arrives with consent set.
+      // NOTE: use a distinct event name — "gleamclean:consent" is the INPUT
+      // event this component listens to; dispatching it would re-trigger
+      // handleConsentChange in a loop.
+      window.dispatchEvent(
+        new CustomEvent("gleamclean:consent-changed", { detail: choice })
+      );
     },
     [grantAll]
   );
