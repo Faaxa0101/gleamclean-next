@@ -8,6 +8,9 @@ import Testimonials from "../../_components/testimonials";
 export const metadata: Metadata = {
   title: "Почистване на офиси в София | Цени от 3€/кв, GleamClean",
   description: "Професионално Чистене на Офиси София в София с еко препарати. Ежедневно, седмично, абонаментно. Гъвкав график, безплатна консултация.",
+  alternates: {
+    canonical: "/uslugi/ofisi",
+  },
 };
 
 const subServices = [

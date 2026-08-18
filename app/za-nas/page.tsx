@@ -5,6 +5,9 @@ import Testimonials from "../_components/testimonials";
 export const metadata: Metadata = {
   title: "За нас, GleamClean | Екип, мисия, ценности",
   description: "За GleamClean, екип от професионалисти в почистването. Сертифицирани еко препарати, 5+ години опит в София.",
+  alternates: {
+    canonical: "/za-nas",
+  },
 };
 
 const values = [

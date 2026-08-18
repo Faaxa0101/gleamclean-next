@@ -5,6 +5,9 @@ import { blogPosts } from "../_components/blog-data";
 export const metadata: Metadata = {
   title: "Блог, Съвети за почистване | GleamClean София",
   description: "Професионални съвети за почистване на дома и офиса. Научете как да премахнете мухъл, петна, котлен камък и много повече с еко методи от GleamClean.",
+  alternates: {
+    canonical: "/blog",
+  },
 };
 
 const groupByMonth = (posts: typeof blogPosts) => {

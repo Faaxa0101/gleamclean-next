@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: "Политика за бисквитки, GleamClean",
   description:
     "Политика за използване на бисквитки от GleamClean. Информация за Google Analytics, Google Ads и управление на съгласието. GDPR съвместима.",
+  alternates: {
+    canonical: "/biskvitki",
+  },
 };
 
 export default function CookiesPage() {

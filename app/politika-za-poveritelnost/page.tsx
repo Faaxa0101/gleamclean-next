@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Политика за поверителност, GleamClean",
   description: "Политика за поверителност и защита на личните данни на GleamClean. GDPR съвместима.",
+  alternates: {
+    canonical: "/politika-za-poveritelnost",
+  },
 };
 
 export default function PrivacyPage() {

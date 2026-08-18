@@ -9,6 +9,9 @@ import CalculatorCombined from "../../_components/calculator-combined";
 export const metadata: Metadata = {
   title: "Почистване на домове в София | Цени от 3€/кв, GleamClean",
   description: "Професионално почистване на домове в София с еко препарати. Основно от 3€/кв, дълбоко от 5€/кв, абонаментно. Безплатна консултация.",
+  alternates: {
+    canonical: "/uslugi/domove",
+  },
 };
 
 const subServices = [

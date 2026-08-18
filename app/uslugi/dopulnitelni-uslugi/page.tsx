@@ -8,6 +8,9 @@ import Testimonials from "../../_components/testimonials";
 export const metadata: Metadata = {
   title: "Допълнителни услуги | Почистване след ремонт, GleamClean София",
   description: "Почистване след ремонт, дезинфекция с пара, пране на матраци в София. Професионално почистване с еко препарати.",
+  alternates: {
+    canonical: "/uslugi/dopulnitelni-uslugi",
+  },
 };
 
 const subServices = [

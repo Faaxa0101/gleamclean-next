@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Hero from "./_components/Hero";
 
 import ImageCarousel from "./_components/image-carousel";
@@ -7,6 +8,12 @@ import WhyUs from "./_components/why-us";
 import Testimonials from "./_components/testimonials";
 import CTABanner from "./_components/cta-banner";
 import Faq from "./_components/faq";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 const homeFaq = [
   {

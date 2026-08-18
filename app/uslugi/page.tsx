@@ -6,6 +6,9 @@ import Faq from "../_components/faq";
 export const metadata: Metadata = {
   title: "Услуги, GleamClean | Професионално почистване в София",
   description: "Професионално почистване на домове, офиси и след ремонт в София с еко препарати. Безплатна консултация и точна оферта.",
+  alternates: {
+    canonical: "/uslugi",
+  },
 };
 
 const process = [

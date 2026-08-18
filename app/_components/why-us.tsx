@@ -16,6 +16,29 @@ export default function WhyUs() {
     }
   }, []);
 
+  // Lazy-load and play the video only when the section is near the
+  // viewport (autoPlay would otherwise download it on every page load).
+  useEffect(() => {
+    const video = videoRef.current;
+    const section = sectionRef.current;
+    if (!video || !section) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        }
+      },
+      { rootMargin: "200px" }
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     const handleScroll = () => {
       if (!sectionRef.current || !textRef.current) return;
@@ -39,11 +62,12 @@ export default function WhyUs() {
           <div className="why-image" aria-hidden="true">
             <video
               ref={videoRef}
-              src="/0-02-05-39290461fb1395257a6b8e9cef24d0064759f9574e12ee0ef6a4497f4b18df2f_226ef061dd1.mp4"
-              autoPlay
+              src="/why-us-cleaning.mp4"
+              poster="/why-us-poster.jpg"
               loop
               muted
               playsInline
+              preload="none"
               style={{ width: "100%", maxWidth: "285px", borderRadius: "24px", display: "block", margin: "0 auto" }}
             />
           </div>

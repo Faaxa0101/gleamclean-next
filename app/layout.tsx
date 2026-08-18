@@ -22,9 +22,6 @@ export const metadata: Metadata = {
     icon: faviconDataUri,
   },
   metadataBase: new URL("https://www.gleamclean.bg"),
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "bg_BG",

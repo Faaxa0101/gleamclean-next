@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Общи условия, GleamClean",
   description: "Общи условия за ползване на услугите на GleamClean. Професионално почистване в София.",
+  alternates: {
+    canonical: "/obshti-uslovia",
+  },
 };
 
 export default function TermsPage() {

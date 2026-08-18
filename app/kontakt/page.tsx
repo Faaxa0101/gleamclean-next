@@ -6,6 +6,9 @@ import Testimonials from "../_components/testimonials";
 export const metadata: Metadata = {
   title: "Контакти, GleamClean | Заявете почистване в София",
   description: "Свържете се с GleamClean. Телефон 0889 544 664, email office@gleamclean.bg. Професионално почистване в София и околностите. Заявете безплатна оферта до 1 час.",
+  alternates: {
+    canonical: "/kontakt",
+  },
 };
 
 const faq = [
