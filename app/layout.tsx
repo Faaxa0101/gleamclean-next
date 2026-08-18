@@ -161,28 +161,24 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"
         />
-        {/* Google Consent Mode v2 — defaults must be set BEFORE GTM loads.
-             wait_for_update: gives the consent banner up to 500ms to restore a
-             saved 'accepted' choice before GTM fires its first tags. */}
+        {/* Google Consent Mode v2 + Google Ads tag (AW-17723931278).
+             Consent defaults MUST run before any Google tag loads. The Ads
+             gtag.js is injected dynamically from here because React hoists
+             <script async src> tags to the top of <head>, which would start
+             loading gtag.js before the defaults execute. */}
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted',ads_data_redaction:true,url_passthrough:true,wait_for_update:500});`,
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted',ads_data_redaction:true,url_passthrough:true,wait_for_update:500});
+gtag('js', new Date());
+gtag('config', 'AW-17723931278');
+(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=AW-17723931278';document.head.appendChild(s);})();`,
           }}
         />
         {/* Google Tag Manager */}
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TJQ9V3S7');`,
-          }}
-        />
-        {/* Google tag (gtag.js) — Google Ads AW-17723931278.
-             Consent defaults are set above, before this loads. */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17723931278"></script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `gtag('js', new Date());
-gtag('config', 'AW-17723931278');`,
           }}
         />
         <script
