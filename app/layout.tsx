@@ -7,6 +7,7 @@ import { Footer } from "./_components/Footer";
 import MobileCTA from "./_components/mobile-cta";
 import GoogleConsent from "./_components/google-consent";
 import GclidStore from "./_components/gclid-store";
+import CallTracking from "./_components/call-tracking";
 
 const faviconDataUri = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 4C16 4 8 12 8 18.5C8 23.2 11.6 26 16 26C20.4 26 24 23.2 24 18.5C24 12 16 4 16 4Z' fill='%230B6E68' opacity='0.3'/><path d='M20.5 13C20.5 13 18 16 18 18.5C18 21 19.8 22 20.5 22C21.2 22 23 21 23 18.5C23 16 20.5 13 20.5 13Z' fill='%230B6E68'/><path d='M16 20C16 20 14 17 14 15.5C14 14.5 14.8 14 16 14C16 14 17 14.5 17 15.5C17 17 16 20 16 20Z' fill='%230B6E68'/></svg>`;
 
@@ -175,6 +176,15 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
             __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TJQ9V3S7');`,
           }}
         />
+        {/* Google tag (gtag.js) — Google Ads AW-17723931278.
+             Consent defaults are set above, before this loads. */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17723931278"></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `gtag('js', new Date());
+gtag('config', 'AW-17723931278');`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -193,6 +203,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
         <MobileCTA />
         <GoogleConsent />
         <GclidStore />
+        <CallTracking />
       </body>
     </html>
   );
