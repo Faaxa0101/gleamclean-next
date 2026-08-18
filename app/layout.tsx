@@ -174,8 +174,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted',ads_data_redaction:true,url_passthrough:true,wait_for_update:500});
+gtag('set', 'ads_data_redaction', true);
 window.adsDataLayer=window.adsDataLayer||[];function gtag_ads(){adsDataLayer.push(arguments);}
 gtag_ads('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted',ads_data_redaction:true,url_passthrough:true,wait_for_update:500});
+gtag_ads('set', 'ads_data_redaction', true);
 gtag_ads('js', new Date());
 gtag_ads('config', 'AW-17723931278');
 (function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=AW-17723931278&l=adsDataLayer';document.head.appendChild(s);})();`,

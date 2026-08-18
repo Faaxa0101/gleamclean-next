@@ -57,6 +57,23 @@ export default function GoogleConsent() {
     });
   }, [pushConsentUpdate]);
 
+  // ---------- explicit deny for rejected/withdrawn consent ----------
+  // GDPR Art. 7(3): withdrawing consent must take effect immediately, not
+  // on next page load. If the user previously accepted and now rejects,
+  // Google tags still hold granted state in-memory — this pushes the denied
+  // update so they stop using granted signals right away.
+  const denyAll = useCallback(() => {
+    pushConsentUpdate({
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      analytics_storage: "denied",
+      functionality_storage: "denied",
+      personalization_storage: "denied",
+      security_storage: "granted",
+    });
+  }, [pushConsentUpdate]);
+
   // ---------- handle consent choice ----------
   const handleConsentChange = useCallback(
     (choice: string) => {
@@ -67,9 +84,11 @@ export default function GoogleConsent() {
         // GTM is already loaded from the <head> snippet — we just need to
         // push the consent update granting all permissions.
         grantAll();
+      } else {
+        // Rejected/necessary: push an explicit denied update so a previous
+        // grant is revoked immediately (GDPR Art. 7(3)), not on next load.
+        denyAll();
       }
-      // If rejected or necessary: consent defaults ('denied') stand.
-      // No update needed — GTM already operates in cookieless mode.
 
       // Notify other components (e.g. GclidStore) that consent changed so
       // they can act on it — a user accepting consent mid-session must

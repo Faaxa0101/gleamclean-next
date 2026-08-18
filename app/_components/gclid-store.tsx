@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 /**
  * GclidStore — captures Google Click IDs and ad parameters from the URL and
@@ -73,6 +73,11 @@ function captureClickParams(): void {
 const CONSENT_KEY = "cookie-consent";
 
 export default function GclidStore() {
+  // Capture at most once per page load — the consent-changed listener can
+  // fire repeatedly (user re-opens the banner and re-accepts), which would
+  // otherwise push duplicate gleamclean_click_params events and double-count.
+  const captured = useRef(false);
+
   useEffect(() => {
     // Only process click params if user has accepted cookies
     const consent = localStorage.getItem(CONSENT_KEY);
@@ -92,6 +97,7 @@ export default function GclidStore() {
       document.referrer.includes("google.com/aclk");
 
     if (hasClickParam) {
+      captured.current = true;
       captureClickParams();
     } else if (fromAdClick) {
       // gclid may have been stripped — still capture what we can
@@ -113,11 +119,14 @@ export default function GclidStore() {
   // Consent may arrive AFTER mount (user lands from an ad click with gclid
   // in the URL, banner shows, user accepts). Re-run the capture when
   // consent is granted mid-session — otherwise that gclid is lost.
+  // The captured ref prevents duplicate captures on repeated re-accepts.
   useEffect(() => {
     const onConsentChanged = (e: Event) => {
       const choice = (e as CustomEvent).detail;
       if (choice !== "accepted") return;
+      if (captured.current) return;
       if (window.location.search) {
+        captured.current = true;
         captureClickParams();
       }
     };
