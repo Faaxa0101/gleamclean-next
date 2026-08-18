@@ -36,6 +36,15 @@ export default function MobileCTA() {
         }),
       });
     } catch {}
+    // Push the conversion event — previously the mobile CTA path fired NO
+    // analytics event at all, making the dominant mobile path invisible to
+    // GTM/Google Ads.
+    if (typeof window !== "undefined" && (window as any).dataLayer) {
+      (window as any).dataLayer.push({
+        event: "gleamclean_conversion",
+        conversion_type: "calculator",
+      });
+    }
     setSent(true);
   };
 

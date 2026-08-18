@@ -1,10 +1,58 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+// In-memory rate limit: max submissions per IP per window (per serverless
+// instance — resets on cold start, still blocks burst spam).
+const SUBMISSIONS = new Map<string, number[]>();
+const RATE_LIMIT = 5;
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+
+function isAllowedOrigin(request: Request): boolean {
+  const origin = request.headers.get("origin");
+  // Same-origin or no Origin (curl/native) — block foreign origins
+  if (!origin) return true;
+  return (
+    origin === "https://www.gleamclean.bg" ||
+    origin === "https://gleamclean.bg"
+  );
+}
+
 export async function POST(request: Request) {
   try {
+    // Spam guard 1: reject cross-origin POSTs
+    if (!isAllowedOrigin(request)) {
+      return NextResponse.json(
+        { success: false, error: "Forbidden" },
+        { status: 403 }
+      );
+    }
+
+    // Spam guard 2: simple per-IP rate limit
+    const ip =
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const now = Date.now();
+    const recent = (SUBMISSIONS.get(ip) || []).filter(
+      (t) => now - t < RATE_WINDOW_MS
+    );
+    if (recent.length >= RATE_LIMIT) {
+      return NextResponse.json(
+        { success: false, error: "Too many requests" },
+        { status: 429 }
+      );
+    }
+    recent.push(now);
+    SUBMISSIONS.set(ip, recent);
+
     const body = await request.json();
     const { name, phone, email, sqm, type, level, extra, total, formType } = body;
+
+    // Spam guard 3: basic validation — phone is always required by the forms
+    if (!phone || typeof phone !== "string" || phone.replace(/\D/g, "").length < 8) {
+      return NextResponse.json(
+        { success: false, error: "Invalid phone" },
+        { status: 400 }
+      );
+    }
 
     const transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST || "smtp.hostinger.com",
