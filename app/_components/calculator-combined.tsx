@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { reportLeadConversion } from "./report-conversion";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 
@@ -77,6 +78,7 @@ export default function CalculatorCombined() {
           event: "gleamclean_conversion",
           conversion_type: "calculator_combined",
         });
+        reportLeadConversion();
       }
       router.push("/thank-you");
     } catch {

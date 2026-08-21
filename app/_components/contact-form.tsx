@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { reportLeadConversion } from "./report-conversion";
 import { useRouter } from "next/navigation";
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -40,6 +41,7 @@ export default function ContactForm() {
           event: "gleamclean_conversion",
           conversion_type: "contact_form",
         });
+        reportLeadConversion();
       }
       router.push("/thank-you");
     } catch {

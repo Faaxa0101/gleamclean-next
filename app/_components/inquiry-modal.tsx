@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { reportLeadConversion } from "./report-conversion";
 import { useRouter } from "next/navigation";
 
 export default function InquiryModal({ label = "Направете запитване" }: { label?: string }) {
@@ -36,6 +37,7 @@ export default function InquiryModal({ label = "Направете запитв�
           event: "gleamclean_conversion",
           conversion_type: "inquiry_modal",
         });
+        reportLeadConversion();
       }
       router.push("/thank-you");
     } catch {

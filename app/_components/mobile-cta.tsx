@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { reportLeadConversion } from "./report-conversion";
 import { createPortal } from "react-dom";
 
 export default function MobileCTA() {
@@ -44,6 +45,7 @@ export default function MobileCTA() {
         event: "gleamclean_conversion",
         conversion_type: "calculator",
       });
+      reportLeadConversion();
     }
     setSent(true);
   };
