@@ -2,11 +2,11 @@
 
 import { useEffect } from "react";
 
-const CALL_CONVERSION_ID = "AW-17723931278/xmDECIXixeIcEI71toNC";
+const CALL_CONVERSION_ID = "AW-17723931278/hIJnCNiw4u8cEI71toNC";
 
 /**
- * CallTracking — fires the Google Ads "Website Calls" conversion whenever a
- * tel: link is clicked anywhere on the page.
+ * CallTracking — fires the Google Ads "Calls from website visits" conversion
+ * whenever a tel: link is clicked anywhere on the page.
  *
  * Global capture-phase listener instead of per-link onclick attributes:
  * works with server components, raw HTML (blog content) and any future
@@ -26,7 +26,11 @@ export default function CallTracking() {
 
       const gtagAds = (window as any).gtag_ads;
       if (typeof gtagAds === "function") {
-        gtagAds("event", "conversion", { send_to: CALL_CONVERSION_ID });
+        gtagAds("event", "conversion", {
+          send_to: CALL_CONVERSION_ID,
+          value: 1.0,
+          currency: "EUR",
+        });
       }
     };
 

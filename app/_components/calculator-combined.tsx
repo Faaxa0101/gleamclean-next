@@ -30,7 +30,7 @@ const extraOptions: Record<string, ExtraService[]> = {
 const pollutionLevels: Record<string, { label: string; price: number }[]> = {
   osnovno: [{ label: "Леко, 3€/кв", price: 3 }, { label: "Средно, 3.50€/кв", price: 3.5 }, { label: "Високо, 4€/кв", price: 4 }],
   dalboko: [{ label: "Леко, 5€/кв", price: 5 }, { label: "Средно, 5.50€/кв", price: 5.5 }, { label: "Високо, 6€/кв", price: 6 }],
-  "sled-remont": [{ label: "Леко, 4€/кв", price: 4 }, { label: "Средно, 5.50€/кв", price: 5.5 }, { label: "Високо, 6€/кв", price: 6 }],
+  "sled-remont": [{ label: "Леко, 5€/кв", price: 5 }, { label: "Средно, 5.50€/кв", price: 5.5 }, { label: "Високо, 6€/кв", price: 6 }],
 };
 
 const typeLabels: Record<string, string> = { osnovno: "Основно почистване", dalboko: "Дълбоко почистване", "sled-remont": "Почистване след ремонт" };
@@ -62,7 +62,9 @@ export default function CalculatorCombined() {
 
   const lvls = pollutionLevels[type];
   const extras = extraOptions[type];
-  const total = sqm ? parseFloat(sqm) * lvls[level].price + (extras[extraIdx]?.price || 0) : 0;
+  const MIN_ORDER = 70;
+  const rawTotal = sqm ? parseFloat(sqm) * lvls[level].price + (extras[extraIdx]?.price || 0) : 0;
+  const total = rawTotal > 0 ? Math.max(rawTotal, MIN_ORDER) : 0;
 
   const handleSubmit = async () => {
     if (!name || !phone || !sqm) return;
@@ -122,7 +124,7 @@ export default function CalculatorCombined() {
               <select value={type} onChange={(e) => { setType(e.target.value); setLevel(0); setExtraIdx(0); }} style={{...selectStyle, backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' stroke-width='1.5' fill='none'/%3E%3C/svg%3E\")", backgroundRepeat: "no-repeat", backgroundPosition: "right 14px center", paddingRight: "36px" }}>
                 <option value="osnovno">Основно почистване, от 3€/кв</option>
                 <option value="dalboko">Дълбоко почистване, от 5€/кв</option>
-                <option value="sled-remont">Почистване след ремонт, от 4€/кв</option>
+                <option value="sled-remont">Почистване след ремонт, от 5€/кв</option>
               </select>
             </div>
 
@@ -149,6 +151,11 @@ export default function CalculatorCombined() {
               <div style={{ background: "#1344B8", borderRadius: "12px", padding: "14px", textAlign: "center", marginBottom: "10px" }}>
                 <div style={{ fontSize: "0.8rem", color: "rgba(255,255,255,0.7)" }}>Ориентировъчна цена</div>
                 <div style={{ fontFamily: "Chillax, serif", fontSize: "1.5rem", fontWeight: 700, color: "#FFFFFF" }}>{total.toFixed(0)}€</div>
+                {rawTotal > 0 && rawTotal < MIN_ORDER && (
+                  <div style={{ fontSize: "0.72rem", color: "rgba(255,255,255,0.8)", marginTop: "4px" }}>
+                    Минимална цена за посещение: {MIN_ORDER}€
+                  </div>
+                )}
               </div>
             )}
 

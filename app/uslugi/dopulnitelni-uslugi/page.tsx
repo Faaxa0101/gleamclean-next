@@ -24,7 +24,7 @@ const subServices = [
       "Дезинфекция с пара (Допълнително заплащане)",
       "Бързо съхнене",
     ],
-    prices: [{ label: "Диван", price: "от 15€/място" }, { label: "Матрак", price: "от 20€" }],
+    prices: [{ label: "Диван", price: "15€/място" }, { label: "Матрак", price: "20€" }],
   },
   {
     id: "prozorci",
@@ -36,7 +36,7 @@ const subServices = [
       "Детайлно почистване на дограма",
       "Почистване на щори и первази (Допълнително заплащане)",
     ],
-    prices: [{ label: "Стандартно", price: "от 6€/кв" }, { label: "След ремонт", price: "от 8€/кв" }],
+    prices: [{ label: "Стандартно", price: "6€/кв" }, { label: "След ремонт", price: "8€/кв" }],
   },
 ];
 
@@ -111,7 +111,7 @@ export default function SledRemontPage() {
           <h2 style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", fontWeight: 700, color: "#0B1D3A", marginBottom: "8px" }}>Заявете безплатен оглед</h2>
           <p style={{ color: "#6B7280", marginBottom: "28px", fontSize: "0.95rem" }}>Попълнете формата и ще се свържем с вас до 1 час.</p>
           <Link href="/kontakt#contact-form" className="btn-secondary btn-lg" style={{ background: "#1A7A4C", borderColor: "#1A7A4C", color: "#FFFFFF" }}>Към форма за запитване</Link>
-          <p style={{ marginTop: "12px", fontSize: "0.95rem", color: "#9CA3AF", fontWeight: 700 }}>минимална поръчка — 60€</p>
+          <p style={{ marginTop: "12px", fontSize: "0.95rem", color: "#9CA3AF", fontWeight: 700 }}>минимална поръчка — 70€</p>
         </div>
       </section>
 
@@ -126,7 +126,7 @@ export default function SledRemontPage() {
               <div className="dmp-card-head">
                 <h3>{svc.title}</h3>
                 {svc.prices[0] && (
-                  <span className="dmp-from">от <strong>{svc.prices[0].price}</strong></span>
+                  <span className="dmp-from">{svc.prices[0].price.startsWith("По ") ? "" : "от "}<strong>{svc.prices[0].price}</strong></span>
                 )}
               </div>
               <p className="dmp-card-desc">{svc.desc}</p>

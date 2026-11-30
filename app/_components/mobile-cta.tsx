@@ -92,7 +92,7 @@ export default function MobileCTA() {
                     style={{ width: "100%", padding: "12px 14px", border: "1px solid #D1D5DB", borderRadius: "10px", fontSize: "0.95rem", color: "#0B1D3A", background: "#FFFFFF" }}>
                     <option value="osnovno">Основно почистване, от 3€/кв</option>
                     <option value="dalboko">Дълбоко почистване, от 5€/кв</option>
-                    <option value="sled-remont">След ремонт, от 4€/кв</option>
+                    <option value="sled-remont">След ремонт, от 5€/кв</option>
                   </select>
                 </div>
 

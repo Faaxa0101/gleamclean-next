@@ -13,11 +13,29 @@ export const metadata: Metadata = {
   },
 };
 
-const subServices = [
+type SubService = {
+  id: string;
+  title: string;
+  desc: string;
+  sub?: string;
+  note?: string;
+  benefits?: string[];
+  includes: string[];
+  prices: { label: string; price: string }[];
+};
+
+const subServices: SubService[] = [
   {
     id: "abonamentno",
     title: "Абонаментно почистване",
-    desc: "Фиксиран график, специален екип, без уговорки всеки месец. Идеално за офиси с висок трафик.",
+    sub: "Оферта след оглед",
+    desc: "",
+    benefits: [
+      "Фиксиран график",
+      "Проверен екип",
+      "Конфиденциалност",
+      "1 месец тестов период преди подписване на договор",
+    ],
     includes: [
       "Прахосмукиране на твърди и меки подови настилки",
       "Мокро почистване на твърди подови настилки",
@@ -48,7 +66,7 @@ const subServices = [
       "Почистване и полиране на огледала",
       "Изхвърляне на боклук",
     ],
-    prices: [{ label: "Цена", price: "от 3€/кв" }],
+    prices: [{ label: "Цена", price: "3€/кв" }],
   },
   {
     id: "dalboko",
@@ -67,7 +85,7 @@ const subServices = [
       "Почистване и полиране на огледала",
       "Изхвърляне на боклук",
     ],
-    prices: [{ label: "Цена", price: "от 5€/кв" }],
+    prices: [{ label: "Цена", price: "5€/кв" }],
   },
 ];
 
@@ -140,21 +158,45 @@ export default function OfisiPage() {
           <div className="dmp-heading">
             <h2>Какво предлагаме за вашия офис</h2>
             <p>Изберете услуга според нуждите на бизнеса ви. Всички цени включват еко препарати и професионална техника.</p>
+            <p style={{ color: "#1A7A4C", fontWeight: 700, fontSize: "1rem", margin: "14px 0 0" }}>
+              ✓ Получавате 1 месец тестов период, преди подписване на договор.
+            </p>
           </div>
           {subServices.map((svc) => (
             <div key={svc.title} id={svc.id} className="dmp-card" style={{ scrollMarginTop: "140px" }}>
               <div className="dmp-card-head">
                 <h3>{svc.title}</h3>
                 {svc.prices[0] && (
-                  <span className="dmp-from">от <strong>{svc.prices[0].price}</strong></span>
+                  <span className="dmp-from">{svc.prices[0].price.startsWith("По ") ? "" : "от "}<strong>{svc.prices[0].price}</strong></span>
                 )}
               </div>
-              <p className="dmp-card-desc">{svc.desc}</p>
+              {svc.sub && (
+                <p style={{ color: "#1A7A4C", fontWeight: 700, fontSize: "0.95rem", margin: "8px 0 0", padding: "0 28px" }}>
+                  {svc.sub}
+                </p>
+              )}
+              {svc.benefits && svc.benefits.length > 0 && (
+                <ul style={{ listStyle: "none", margin: "10px 0 0", padding: "0 28px" }}>
+                  {svc.benefits.map((b) => (
+                    <li key={b} style={{ display: "flex", gap: "8px", alignItems: "flex-start", fontSize: "0.9rem", fontWeight: 600, color: "#0B1D3A", lineHeight: 1.5, padding: "3px 0" }}>
+                      <span style={{ color: "#1A7A4C", flexShrink: 0 }}>✓</span>
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {svc.desc && <p className="dmp-card-desc">{svc.desc}</p>}
               <ul className="dmp-checklist">
                 {svc.includes.map((item) => (
                   <li key={item}><span className="dmp-check">✓</span>{item}</li>
                 ))}
               </ul>
+              {svc.note && (
+                <p style={{ display: "flex", gap: "8px", alignItems: "flex-start", margin: "14px 0 0", fontSize: "0.875rem", fontWeight: 500, color: "#4B5563", lineHeight: 1.55 }}>
+                  <span style={{ color: "#1A7A4C", flexShrink: 0 }}>✓</span>
+                  <span>{svc.note}</span>
+                </p>
+              )}
               {svc.prices.length > 1 && (
                 <div className="dmp-price-row">
                   {svc.prices.map((p, pi) => (

@@ -11,7 +11,7 @@ const categories = [
       { label: "Дълбоко почистване", price: "от 5€/кв", href: "/uslugi/domove#dalboko" },
       { label: "Почистване на дивани", price: "от 15€", href: "/uslugi/domove#divani" },
       { label: "Абонаментно почистване", price: "от 60€", href: "/uslugi/domove#abonamentno" },
-      { label: "Почистване след ремонт", price: "от 4€/кв", href: "/uslugi/domove" },
+      { label: "Почистване след ремонт", price: "от 5€/кв", href: "/uslugi/domove" },
     ],
   },
   {

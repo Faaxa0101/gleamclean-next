@@ -66,6 +66,8 @@ const typeLabels: Record<string, string> = {
   "dopulnitelni-uslugi": "Допълнителни услуги",
 };
 
+const MIN_ORDER = 70;
+
 export default function Calculator({ type }: { type: "osnovno" | "dalboko" | "dopulnitelni-uslugi" }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -82,16 +84,18 @@ export default function Calculator({ type }: { type: "osnovno" | "dalboko" | "do
   const selectedLevel = levels[level];
 
   // Calculate price for допълнителни услуги based on selection
-  const dopPrice = type === "dopulnitelni-uslugi"
+  const rawDopPrice = type === "dopulnitelni-uslugi"
     ? (extraIdx === 1 && dopSeats ? parseFloat(dopSeats) * 15 : 0) +  // пране на диван
       (extraIdx === 2 && dopSeats ? parseFloat(dopSeats) * 20 : 0) +   // пране на матрак
       (extraIdx === 3 && dopSqm ? parseFloat(dopSqm) * 6 : 0)          // миене на прозорци
     : 0;
+  const dopPrice = rawDopPrice > 0 ? Math.max(rawDopPrice, MIN_ORDER) : 0;
   const selectedExtra = extras[extraIdx];
 
   const basePrice = sqm ? parseFloat(sqm) * selectedLevel.price : 0;
   const extraPrice = selectedExtra?.price || 0;
-  const total = basePrice + extraPrice;
+  const rawTotal = basePrice + extraPrice;
+  const total = rawTotal > 0 ? Math.max(rawTotal, MIN_ORDER) : 0;
 
   const handleSubmit = async () => {
     if (!name || !phone) return;
@@ -106,7 +110,7 @@ export default function Calculator({ type }: { type: "osnovno" | "dalboko" | "do
           type: typeLabels[type],
           level: selectedLevel.label,
           extra: selectedExtra.label,
-          total: `${total.toFixed(0)}€`,
+          total: `${(type === "dopulnitelni-uslugi" ? dopPrice : total).toFixed(0)}€`,
           formType: "calculator",
         }),
       });
@@ -227,7 +231,7 @@ export default function Calculator({ type }: { type: "osnovno" | "dalboko" | "do
 
             {/* Extras */}
             <div style={{ marginBottom: "14px" }}>
-              <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 600, color: "#0B1D3A", marginBottom: "6px" }}>Допълнителни услуги (минимална поръчка - 60€)</label>
+              <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 600, color: "#0B1D3A", marginBottom: "6px" }}>Допълнителни услуги (минимална поръчка - 70€)</label>
               <select value={extraIdx} onChange={(e) => { setExtraIdx(parseInt(e.target.value)); setDopSqm(""); setDopSeats(""); }}
                 style={{ width: "100%", padding: "12px 16px", border: "1px solid #D1D5DB", borderRadius: "10px", fontSize: "1rem", color: "#0B1D3A", background: "#FFFFFF" }}>
                 {extras.map((ex, i) => (<option key={i} value={i}>{ex.label}</option>))}
@@ -262,6 +266,11 @@ export default function Calculator({ type }: { type: "osnovno" | "dalboko" | "do
               <div style={{ background: "#1344B8", borderRadius: "12px", padding: "14px", textAlign: "center", marginBottom: "14px" }}>
                 <div style={{ fontSize: "0.8rem", color: "rgba(255,255,255,0.7)" }}>Ориентировъчна цена</div>
                 <div style={{ fontFamily: "Chillax, serif", fontSize: "1.5rem", fontWeight: 700, color: "#FFFFFF" }}>{dopPrice.toFixed(0)}€</div>
+                {rawDopPrice > 0 && rawDopPrice < MIN_ORDER && (
+                  <div style={{ fontSize: "0.72rem", color: "rgba(255,255,255,0.8)", marginTop: "4px" }}>
+                    Минимална цена за посещение: {MIN_ORDER}€
+                  </div>
+                )}
               </div>
             )}
 
@@ -271,6 +280,11 @@ export default function Calculator({ type }: { type: "osnovno" | "dalboko" | "do
                 <div style={{ background: "#1344B8", borderRadius: "12px", padding: "16px", textAlign: "center", marginBottom: "8px" }}>
                   <div style={{ fontSize: "0.8rem", color: "rgba(255,255,255,0.7)" }}>Ориентировъчна цена</div>
                   <div style={{ fontFamily: "Chillax, serif", fontSize: "1.75rem", fontWeight: 700, color: "#FFFFFF" }}>{total.toFixed(0)}€</div>
+                  {rawTotal > 0 && rawTotal < MIN_ORDER && (
+                    <div style={{ fontSize: "0.72rem", color: "rgba(255,255,255,0.8)", marginTop: "4px" }}>
+                      Минимална цена за посещение: {MIN_ORDER}€
+                    </div>
+                  )}
                 </div>
                 <p style={{ fontSize: "0.75rem", color: "#9CA3AF", textAlign: "center", marginBottom: "20px" }}>
                   Цените са ориентировъчни. Заяви безплатен оглед и получи индивидуална оферта
